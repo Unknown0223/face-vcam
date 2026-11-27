@@ -384,6 +384,16 @@ Movement-only challenge skips (4) but is optional and weaker on accuracy per AWS
 Amplify `isCameraDeviceVirtual` returns true when `device.label.toLowerCase().includes('virtual')`, and camera enumeration **filters those devices out**. A virtual camera whose OS label contains `"virtual"` may never be offered to FaceLivenessDetector.  
 Source: [liveness.ts](https://raw.githubusercontent.com/aws-amplify/amplify-ui/018cc5ebf9d650c9ef6021c6ccdb2965c6df2903/packages/react-liveness/src/components/FaceLivenessDetector/service/utils/liveness.ts); published bundle filter at device select.
 
+**face-vcam implication (Cactus / local):**
+
+| Device label | Contains `"virtual"`? | Amplify FaceLivenessDetector |
+| --- | --- | --- |
+| **Unity Video Capture** | No | Listed (preferred pump target) |
+| OBS Virtual Camera | Yes | **Filtered out** |
+| AlterCam Virtual Camera | Yes | **Filtered out** |
+
+Do not rely on OBS/AlterCam for Cactus Face ID — use **Unity Video Capture** only.
+
 ### E. White surround + max brightness matter optically
 
 Non–start-screen oval canvas fill is `#fff` by design for illumination. Web users are told to max screen brightness. A tint adapter that samples only a dim region, or ignores the white field around the oval, underestimates the light a real face would receive.
@@ -436,4 +446,19 @@ Non–start-screen oval canvas fill is `#fff` by design for illumination. Web us
 
 ---
 
-*Generated from primary sources for the face-vcam worktree. Re-check AWS/Amplify pages when challenge versions bump (e.g. Amplify CHANGELOG notes `FACE_MOVEMENT_AND_LIGHT_CHALLENGE` 2.0.0).*
+---
+
+## 7. Cactus Tizim (cactustizim.com) wiring
+
+Observed in Nuxt bundle `DaUPe2QS.js` + ego/F12 sessions (2026-11-27):
+
+1. `POST .../teams/face-biometrics/verification/init-session` → AWS `sessionId`
+2. Amplify `FaceLivenessDetector` (freshness canvas wipe; F12 often pure 0/255 RGB)
+3. `POST .../teams/face-biometrics/verification/verify` with `{ face_verification_init_tx, liveness_session_id }`
+4. Backend applies confidence threshold + face match vs enrolled biometric
+
+Local tint stack (this toolkit): pure palette snap, HSV keep-V, `alpha≈0.55`, wipe `split`, zoom ~1.18, pump → Unity Capture.
+
+---
+
+*AWS/Amplify sections: primary-source research. Cactus section: live site + F12. Re-check when challenge versions bump.*

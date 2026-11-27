@@ -44,12 +44,13 @@ powershell -ExecutionPolicy Bypass -File .\run.ps1
 
 Yoki venv ichida: `python -m face_vcam.app`
 
-1. Boshqa virtual kameralarni to‘xtating (OBS Virtual Camera, AlterCam va h.k.) — bir vaqtda ikkita VC ko‘pincha `NotReadableError` beradi.
-2. MP4 tanlang va **Start** (pump **On air** bo‘lganda Start tugmasi o‘chiriladi).
+1. Boshqa VC larni to‘xtating (OBS / AlterCam) — `NotReadableError` bo‘lmasin.
+2. Brauzerda kamera: **Unity Video Capture**. Amplify Face ID `label` da `"virtual"` bo‘lgan qurilmalarni **yashiradi** (OBS/AlterCam chiqib ketadi; Unity nomi mos).
+3. MP4 tanlang va **Start** (pump **On air** bo‘lganda Start o‘chiriladi).
 
 ### Screen tint (Face ID rang chaqnashi)
 
-Default **Screen tint** yoqiq. Face ID **yuqori/past ikki rang** flash qiladi — sampler shu splitni o‘qiydi va videoga **yumshoq luma-tint** qo‘yadi (`tint_alpha≈0.48`, yuz o‘qiladi). Status: `tint=top#…/bot#…` yoki `tint=off`. Log: `tools/face-vcam/logs/tint.log`. Tint kerak emas bo‘lsa checkboxni o‘chiring.
+Default **Screen tint** yoqiq. Amplify freshness **vertikal wipe** + sof RGB — sampler splitni o‘qiydi, HSV keep-V + `tint_alpha≈0.55` (yuz o‘qiladi). Status: `tint=top#…/bot#…` yoki `tint=off`. Log: `logs/tint.log`. Batafsil: `docs/face-liveness-technology.md`.
 
 ## 4. Brauzer: Yandex
 

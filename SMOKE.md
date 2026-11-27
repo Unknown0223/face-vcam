@@ -12,10 +12,11 @@
 
 | Tekshiruv | Natija | Izoh |
 |-----------|--------|------|
-| `pyvirtualcam` `backend=unitycapture` | **PASS** | Qurilma: **Unity Video Capture** |
-| `pyvirtualcam` `backend=obs` | **PASS** | Qurilma: **OBS Virtual Camera** (zaxira) |
+| `pyvirtualcam` `backend=unitycapture` | **PASS** | Qurilma: **Unity Video Capture** (nomida `virtual` yo‘q) |
+| `pyvirtualcam` `backend=obs` | texnik OK | **Amplify Face ID da yo‘q** — label `…Virtual…` filtrlanadi |
 | `install-driver.ps1` (agent UAC) | inconclusive | PnP FriendlyName ba’zan ko‘rinmasligi mumkin; brauzer/pyvirtualcam ko‘radi |
 | Brauzer `enumerateDevices` | **PASS** | Unity Video Capture ro‘yxatda |
+| Amplify `isCameraDeviceVirtual` | **diqqat** | `label.includes("virtual")` → OBS/AlterCam FaceLiveness dan chiqariladi |
 
 ---
 
